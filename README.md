@@ -8,12 +8,20 @@ APP-IMAGINE es un bot de Discord diseñado para ayudar en la gestión del servid
 
 ## Información del bot
 
-- Nombre del bot: `TU_NOMBRE_DEL_BOT`
-- Descripción: `DESCRIPCIÓN_DEL_BOT`
-- Prefijo de comandos: `!` (o el que uses en config.json)
-- Autor / desarrollador: `TU_NOMBRE_AQUI`
+- Nombre del bot: `APP-IMAGINE`
+- Descripción: `Bot de Discord para gestión del servidor IMAGINE`
+- Prefijo de comandos: `!`
+- Autor / desarrollador: `Tomiixx24`
 
-> Envía los detalles reales del bot y actualizo esta sección con la información completa.
+## Estructura del proyecto
+
+- `index.js`: Punto de entrada principal del bot.
+- `package.json`: Dependencias y scripts de Node.js.
+- `commands/`: Carpeta con los comandos del bot.
+- `commands/ping.js`: Ejemplo de comando `!ping`.
+- `config.json`: Configuración de prefijo, actividad, idioma y datos del servidor.
+- `.env`: Contiene el token privado de Discord.
+- `.gitignore`: Evita subir `.env`, `config.json`, `node_modules` y otros archivos locales.
 
 ## Instalación
 
@@ -22,7 +30,7 @@ APP-IMAGINE es un bot de Discord diseñado para ayudar en la gestión del servid
 git clone https://github.com/Tomiixx24/APP-IMAGINE.git
 cd APP-IMAGINE
 ```
-2. Instala dependencias (si tu bot usa Node.js):
+2. Instala dependencias:
    ```bash
 npm install
 ```
@@ -34,7 +42,7 @@ npm install
 DISCORD_TOKEN=tu_token_aqui
 ```
 
-2. Abre el archivo `config.json` y ajusta los valores según tu servidor:
+2. Abre `config.json` y ajusta los valores según tu servidor:
    ```json
 {
   "prefix": "!",
@@ -45,34 +53,38 @@ DISCORD_TOKEN=tu_token_aqui
 }
 ```
 
-3. Si tu bot tiene otros parámetros, añádelos en `config.json` y usa `process.env.DISCORD_TOKEN` en tu código.
+3. Si agregas más comandos o ajustes, sigue usando `process.env.DISCORD_TOKEN` para el token y `config.json` para la configuración no sensible.
 
 ## Uso
 
-Ejecuta el bot con el comando correspondiente, por ejemplo:
-
-```bash
-node index.js
-```
-
-o si usas un script en package.json:
+Inicia el bot con:
 
 ```bash
 npm start
 ```
 
+Después de iniciar, usa el comando de prueba en Discord:
+
+```text
+!ping
+```
+
+Deberías recibir una respuesta como `Pong! Latencia: XXms`.
+
+## Comando de ejemplo
+
+- `!ping`: Comprueba que el bot está activo y muestra la latencia.
+
 ## Buenas prácticas de seguridad
 
 - Nunca subas tu token real de Discord a GitHub.
-- El archivo `.env` está listado en `.gitignore` para evitar que se suba al repositorio.
-- Si usas `config.json` con datos sensibles, no lo subas o mantenlo fuera del control de versiones.
+- `.env` está en `.gitignore` para proteger el token.
+- Si configuras valores sensibles extra, mantenlos fuera del repositorio o en variables de entorno.
 
-## Archivos creados
+## Siguientes pasos
 
-- `.gitignore`: Para ignorar `.env`, `config.json`, `node_modules` y otros archivos locales.
-- `.env`: Contiene `DISCORD_TOKEN=tu_token_aqui`.
-- `config.json`: Plantilla de configuración con valores de ejemplo.
+Si quieres, ahora puedo:
 
-## Próximos pasos
-
-Envíame la información de tu bot (comandos, descripción, funciones, permisos, instalación específica, etc.) y actualizo el README con esos datos.
+1. Añadir más comandos como `!help`, `!ban`, `!clear`.
+2. Ajustar el bot a tus funciones específicas del servidor.
+3. Incluir soporte para una estructura de comandos más completa.
